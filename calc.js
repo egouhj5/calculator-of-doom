@@ -109,7 +109,7 @@ buttonCalc.addEventListener("click", () => {
 
     if (error.lessThan(highError)) {
       highError = error;
-      highPitch = testAngle;
+      highPitch = new Decimal("90").minus(testAngle);
       highSim = sim;
     }
   }
@@ -157,7 +157,7 @@ buttonCalc.addEventListener("click", () => {
     <br>
     Target Distance: ${targetDistance.toFixed(2)} blocks <br>(Max at 35°: ${maxSim.distance.toFixed(2)} blocks)<br>
     <br>
-    Option B (High Mortar >= 35°):   (${highPitch.toString()}°) <br> |  <br> Blocks(1): ${highPitch.floor()} <br> Blocks(0.125): ${new Decimal(highPitch).minus(highPitch.floor()).dividedBy(0.125)} <br> | <br> Lands at ${highSim.distance.toFixed(2)} blocks (${highSim.ticks} ticks)<br>
+    Option B (High Mortar >= 35°):  (${highPitch.toString()}°) <br> |  <br> Blocks(1): ${highPitch.floor()} <br> Blocks(0.125): ${new Decimal(highPitch).minus(highPitch.floor()).dividedBy(0.125)} <br> | <br> Lands at ${highSim.distance.toFixed(2)} blocks (${highSim.ticks} ticks)<br>
     <br>
     Ship Should Face: <br> ${shipHeading}<br>
     <br>
